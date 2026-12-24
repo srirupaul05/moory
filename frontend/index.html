@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mood Checker</title>
+    <link rel="stylesheet" href="/ui/style.css">
+</head>
+
+<body>
+    <main>
+        <h1>Mood Checker</h1>
+        <textarea id="text" placeholder="How was your day?"></textarea>
+        <button id="btn">Check mood</button>
+        <p id="result"></p>
+    </main>
+
+    <script>
+        const result = document.getElementById("result");
+
+        document.getElementById("btn").addEventListener("click", async () => {
+            const text = document.getElementById("text").value;
+            try {
+                const response = await fetch("/api/analyze", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text })
+                });
+                const data = await response.json();
+                result.textContent = "Mood: " + data.mood;
+            } catch (error) {
+                result.textContent = "Could not reach the server.";
+            }
+        });
+    </script>
+</body>
+
+</html>

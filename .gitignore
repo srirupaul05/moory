@@ -1,2 +1,6 @@
 .venv/
 __pycache__/
+.DS_Store
+ai/train.txt
+ai/test.txt
+ai/val.txt

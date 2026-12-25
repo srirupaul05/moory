@@ -6,7 +6,7 @@ from flask import Flask, jsonify, request, send_from_directory
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from ai.model import analyze
+from ai.chat import analyze
 
 app = Flask(__name__)
 
@@ -24,7 +24,7 @@ def ui(filename):
 @app.route("/api/analyze", methods=["POST"])
 def analyze_route():
     data = request.get_json(silent=True) or {}
-    return jsonify({"mood": analyze(data.get("text", ""))})
+    return jsonify(analyze(data.get("text", "")))
 
 
 if __name__ == "__main__":

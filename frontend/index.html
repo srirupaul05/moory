@@ -4,36 +4,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Mood Checker</title>
+    <title>Moory</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;600&display=swap">
     <link rel="stylesheet" href="/ui/style.css">
 </head>
 
 <body>
+    <nav>
+        <h1>Moory</h1>
+        <small>My little diary</small>
+        <button data-view="home">Overview</button>
+        <button data-view="list">Calendar &amp; moods</button>
+        <button data-view="fav">Favorite memories</button>
+        <button data-view="stickers">Sticker book</button>
+        <button id="theme">Midnight mode</button>
+    </nav>
+
     <main>
-        <h1>Mood Checker</h1>
-        <textarea id="text" placeholder="How was your day?"></textarea>
-        <button id="btn">Check mood</button>
-        <p id="result"></p>
+        <section id="home">
+            <p class="date today"></p>
+            <h2>Hey, sunshine! How was your day?</h2>
+            <p>A little space for whatever’s on your mind.</p>
+            <div class="box prompt">
+                <h3>Today’s Little Moments</h3>
+                <p>What’s one small thing you want to remember?</p>
+                <button class="primary" id="write">Write a New Entry</button>
+            </div>
+            <div class="box">
+                <h3>My mood today</h3>
+                <div class="chips" id="todayMood"></div>
+            </div>
+            <h3>Recent little moments</h3>
+            <div class="cards" id="recent"></div>
+        </section>
+
+        <section id="editor" hidden>
+            <p class="date" id="editDate"></p>
+            <h2>A page just for you</h2>
+            <p>No perfect words needed. Just start where you are.</p>
+            <div class="box">
+                <input id="title" placeholder="Title your little moment..." aria-label="Title">
+                <div class="chips" id="pick"></div>
+                <textarea id="text" rows="10" placeholder="Dear diary," aria-label="Diary entry"></textarea>
+                <div class="row"><span id="status"></span><button id="del">Delete entry</button><button class="primary"
+                        id="btn">Save entry</button></div>
+            </div>
+            <div id="result"></div>
+        </section>
+
+        <section id="list" hidden>
+            <h2 id="listTitle">Little moments, kept</h2>
+            <input id="search" placeholder="Search titles or notes" aria-label="Search">
+            <div class="chips" id="filters"></div>
+            <div id="entries"></div>
+        </section>
+
+        <section id="stickers" hidden>
+            <h2>Sticker book</h2>
+            <div class="cards" id="stickerList"></div>
+        </section>
     </main>
 
-    <script>
-        const result = document.getElementById("result");
-
-        document.getElementById("btn").addEventListener("click", async () => {
-            const text = document.getElementById("text").value;
-            try {
-                const response = await fetch("/api/analyze", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ text })
-                });
-                const data = await response.json();
-                result.textContent = "Mood: " + data.mood;
-            } catch (error) {
-                result.textContent = "Could not reach the server.";
-            }
-        });
-    </script>
+    <aside>
+        <div class="box">
+            <div class="row"><button id="prev" aria-label="Previous month">&lt;</button>
+                <h3 id="month"></h3><button id="next" aria-label="Next month">&gt;</button>
+            </div>
+            <div id="calendar"></div>
+        </div>
+        <div class="box">
+            <h3>Mood history</h3>
+            <div id="week"></div>
+        </div>
+        <div class="box mochi">
+            <p id="bubble">How was your day?</p>
+            <img id="mochi" src="/ui/mochi.png" alt="Mochi the diary cat" onerror="this.hidden=true">
+            <h3>Mochi, your diary cat</h3>
+        </div>
+    </aside>
+    <script src="/ui/app.js"></script>
 </body>
 
 </html>

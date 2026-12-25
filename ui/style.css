@@ -180,7 +180,9 @@ textarea {
   overflow-wrap: anywhere;
 }
 .entry h3 {
-  padding-right: 70px;
+  margin: 8px 0;
+  line-height: 1.1;
+  overflow-wrap: break-word;
 }
 .entry .fav {
   position: absolute;
@@ -330,4 +332,15 @@ textarea {
 }
 .entry > small:first-child {
   padding-right: 44px;
+}
+.cards {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.entry > div {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  margin-bottom: 8px;
 }
